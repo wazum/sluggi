@@ -20,7 +20,7 @@
         "@web/test-runner-playwright": "^1.0.0",
         "sass": "^1.107.0",
         "typescript": "^5.7.2",
-        "vite": "^7.3.7"
+        "vite": "^7.3.8"
     },
     "dependencies": {
         "lit": "^3.2.1"
