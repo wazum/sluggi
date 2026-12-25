@@ -14,13 +14,13 @@
     "devDependencies": {
         "@open-wc/testing": "^4.0.0",
         "@types/mocha": "^10.0.10",
-        "@types/node": "^25.9.9",
-        "@web/dev-server-esbuild": "^2.0.0",
-        "@web/test-runner": "^1.0.0",
-        "@web/test-runner-playwright": "^1.0.0",
-        "sass": "^1.107.0",
+        "@types/node": "^25.9.12",
+        "@web/dev-server-esbuild": "^2.0.1",
+        "@web/test-runner": "^1.0.1",
+        "@web/test-runner-playwright": "^1.0.2",
+        "sass": "^1.108.2",
         "typescript": "^5.7.2",
-        "vite": "^7.3.7"
+        "vite": "^7.3.8"
     },
     "dependencies": {
         "lit": "^3.2.1"
