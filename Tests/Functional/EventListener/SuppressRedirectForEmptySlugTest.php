@@ -44,6 +44,16 @@ final class SuppressRedirectForEmptySlugTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function turningAFolderIntoAPagePrefixesItsChildrenAndRedirectsOnlyTheirOldPaths(): void
+    {
+        $this->saveFields(4, ['doktype' => 1]);
+
+        self::assertSame('/folder', $this->fetchSlug(4));
+        self::assertSame('/folder/child', $this->fetchSlug(5));
+        self::assertSame(['/child'], $this->fetchRedirectSourcePaths());
+    }
+
+    #[Test]
     public function renamingARegularPageStillCreatesARedirect(): void
     {
         $this->saveFields(3, ['slug' => '/regular-page-renamed']);
@@ -96,6 +106,20 @@ final class SuppressRedirectForEmptySlugTest extends FunctionalTestCase
             ->getConnectionForTable('pages')
             ->select(['slug'], 'pages', ['uid' => $pageId])
             ->fetchOne();
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function fetchRedirectSourcePaths(): array
+    {
+        return array_map(
+            strval(...),
+            $this->getConnectionPool()
+                ->getConnectionForTable('sys_redirect')
+                ->select(['source_path'], 'sys_redirect')
+                ->fetchFirstColumn(),
+        );
     }
 
     private function countAllRedirects(): int

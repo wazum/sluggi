@@ -7,3 +7,5 @@
 ,1,0,"Root","/",1,0
 ,2,1,"Former Folder","",1,0
 ,3,1,"Regular Page","/regular-page",1,0
+,4,1,"Folder","",254,0
+,5,4,"Child","/child",1,0
