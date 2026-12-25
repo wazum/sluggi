@@ -193,6 +193,13 @@ services:
         event: TYPO3\CMS\Redirects\Event\SlugRedirectChangeItemCreatedEvent
         after: 'redirects-add-plain-slug-replacement-source,redirects-add-page-type-zero-source'
 
+  Wazum\Sluggi\EventListener\SuppressRedirectForEmptySlug:
+    tags:
+      - name: event.listener
+        identifier: 'sluggi/suppress-redirect-for-empty-slug'
+        event: TYPO3\CMS\Redirects\Event\SlugRedirectChangeItemCreatedEvent
+        after: 'redirects-add-plain-slug-replacement-source,redirects-add-page-type-zero-source'
+
   Wazum\Sluggi\EventListener\SuppressRedirectForPendingSlug:
     tags:
       - name: event.listener

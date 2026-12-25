@@ -117,6 +117,32 @@ final class ClearSlugForExcludedDoktypesTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function regeneratesSlugAndSyncWhenDoktypeChangesFromExcluded(): void
+    {
+        foreach ([254, 1] as $doktype) {
+            $dataHandler = GeneralUtility::makeInstance(DataHandler::class);
+            $dataHandler->start(['pages' => [3 => ['doktype' => $doktype]]], []);
+            $dataHandler->process_datamap();
+        }
+
+        $this->assertCSVDataSet(__DIR__ . '/Fixtures/pages_excluded_doktypes.csv');
+    }
+
+    #[Test]
+    public function regeneratesSlugWithoutSyncWhenDoktypeChangesFromExcludedAndSyncDefaultIsOff(): void
+    {
+        $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['sluggi']['synchronize_default'] = '0';
+
+        foreach ([254, 1] as $doktype) {
+            $dataHandler = GeneralUtility::makeInstance(DataHandler::class);
+            $dataHandler->start(['pages' => [3 => ['doktype' => $doktype]]], []);
+            $dataHandler->process_datamap();
+        }
+
+        $this->assertCSVDataSet(__DIR__ . '/Fixtures/pages_after_doktype_from_sysfolder_without_sync_default.csv');
+    }
+
+    #[Test]
     public function clearsSlugWhenCreatingNewPageWithExcludedDoktype(): void
     {
         // Create new sysfolder - slug should be empty (next UID is 4)

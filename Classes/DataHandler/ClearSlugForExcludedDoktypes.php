@@ -33,7 +33,30 @@ final readonly class ClearSlugForExcludedDoktypes
         if ($this->extensionConfiguration->isPageTypeExcluded($pageType)) {
             $fieldArray['slug'] = '';
             $fieldArray['tx_sluggi_sync'] = 0;
+
+            return;
         }
+
+        if ($this->isLeavingExcludedPageType($status, $id, $fieldArray)
+            && $this->extensionConfiguration->isSyncEnabled()
+            && $this->extensionConfiguration->isSyncDefaultEnabled()
+        ) {
+            $fieldArray['tx_sluggi_sync'] = 1;
+        }
+    }
+
+    /**
+     * @param array<string, mixed> $fieldArray
+     */
+    private function isLeavingExcludedPageType(string $status, string|int $id, array $fieldArray): bool
+    {
+        if ($status !== 'update' || !isset($fieldArray['doktype']) || !is_numeric($id)) {
+            return false;
+        }
+
+        $record = BackendUtility::getRecordWSOL('pages', (int)$id, 'doktype');
+
+        return $this->extensionConfiguration->isPageTypeExcluded((int)($record['doktype'] ?? 1));
     }
 
     /**

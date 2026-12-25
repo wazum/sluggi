@@ -58,8 +58,9 @@ final readonly class HandlePageUpdate
         // Evaluate lock/sync against the final state of this save so a same-save
         // toggle (e.g. lock activated together with a title change) wins over the
         // pre-save DB value.
-        $isPending = $this->lockService->isSlugGenerationPending($record)
-            && $this->syncService->hasPrimarySourceValueChanged($table, $record, $merged);
+        $isPending = $this->isMissingSlug($merged)
+            || ($this->lockService->isSlugGenerationPending($record)
+                && $this->syncService->hasPrimarySourceValueChanged($table, $record, $merged));
 
         if (!$isPending) {
             if ($this->lockService->isLocked($merged)) {
@@ -104,6 +105,17 @@ final readonly class HandlePageUpdate
         if ($newSlug !== $record['slug'] && !$this->coreWillCascadeChildSlugs($dataHandler, (int)$id)) {
             $this->rebuildChildSlugs((int)$id, $record, $fieldArray, $dataHandler);
         }
+    }
+
+    /**
+     * An empty slug resolves to the site root, so a redirect created from it would hijack the home page.
+     *
+     * @param array<string, mixed> $record
+     */
+    private function isMissingSlug(array $record): bool
+    {
+        return ($record['slug'] ?? '') === ''
+            && !$this->extensionConfiguration->isPageTypeExcluded((int)($record['doktype'] ?? 1));
     }
 
     /**
